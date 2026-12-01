@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: console-differences.html 
-keywords: netapp console, netapp console local deployment, comparison, saas, self-hosted, deployment modes, on-premises, cloud, storage management, data sovereignty, agentless, ONTAP fleet management, policy enforcement, storage class policies, data residency, vCenter, fleet management, workload analyzer, identity federation, autonomous, active directory, bring-your-own-license, local 
-summary: NetApp Console é um aplicativo SaaS que utiliza agentes do Console para gerenciar sistemas de armazenamento em nuvem e storage no local. NetApp Console implantação local é uma máquina virtual autogerenciada, sem agente, para gerenciamento de frotas ONTAP em escala empresarial, com aplicação de políticas, correção de desvios e total soberania de dados. 
+keywords: netapp console, netapp console local deployment, compare, saas, self-hosted, virtual machine, VM, storagegrid, e-series, backup and recovery, disaster recovery, fleet management, storage class policies, data sovereignty, active directory, bring-your-own-license, autonomous, local 
+summary: 'Compare o NetApp Console (SaaS) com a implantação local do NetApp Console, uma máquina virtual (VM) auto-hospedada para sistemas ONTAP, StorageGRID e E-Series.' 
 ---
 = NetApp Console e a implantação local do NetApp Console diferem
 :hardbreaks:
@@ -13,48 +13,47 @@ summary: NetApp Console é um aplicativo SaaS que utiliza agentes do Console par
 :imagesdir: ./media/
 
 
+[role="lead"]
+Compare o NetApp Console e a implantação local do NetApp Console para decidir qual deles se adapta melhor ao seu ambiente, sistemas de storage e serviços de dados. O NetApp Console usa agentes do Console que você implanta em seu ambiente. A implantação local do Console é uma máquina virtual (VM) sem agente que gerencia sistemas ONTAP, StorageGRID e E-Series no local com gerenciamento de storage voltado a políticas.
 
-NOTE: Escolha o NetApp Console se você gerencia ambientes de nuvem e locais e deseja que a NetApp cuide da infraestrutura da plataforma. Escolha a implantação local do NetApp Console se você gerencia um grande ambiente ONTAP local e precisa de total soberania de dados e gerenciamento de storage voltado a políticas.
+
+NOTE: Escolha o NetApp Console se você gerencia ambientes de nuvem e storage no local e deseja que a NetApp cuide da infraestrutura da plataforma. Escolha a implantação local do NetApp Console se você gerencia um grande ambiente de storage no local e precisa de gerenciamento de storage voltado a políticas e de tráfego de gerenciamento que permanece em sua própria infraestrutura.
 
 
 
 [[netapp-console]]
 == NetApp Console
 
-NetApp hospeda e mantém o NetApp Console como um aplicativo SaaS. Você se inscreve e começa a gerenciar o storage imediatamente. Para gerenciar sistemas de storage, você implanta agentes leves do Console em seus ambientes de nuvem ou locais. Os agentes se conectam externamente à plataforma NetApp Console, e a NetApp gerencia automaticamente a autenticação, as atualizações e a disponibilidade da plataforma.
+NetApp hospeda e mantém o NetApp Console como um aplicativo SaaS. Para gerenciar sistemas de storage, você implanta agentes do Console em seus ambientes de nuvem ou no local. Os agentes se conectam de saída à plataforma NetApp Console, e a NetApp gerencia automaticamente a autenticação, as atualizações e a disponibilidade da plataforma.
 
 O NetApp Console também oferece suporte ao modo restrito (instalado em sua própria nuvem pública com conectividade de saída limitada) e ao modo privado (instalado localmente ou em sua nuvem sem conectividade com a plataforma NetApp Console, incluindo ambientes isolados da internet).
 
-https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Saiba mais sobre os modos de implantação do NetApp Console"].
+https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Saiba mais sobre os modos de implantação do NetApp Console"^].
 
-O NetApp Console oferece suporte à mais ampla gama de sistemas de storage, incluindo storage de nuvem como Amazon FSx for ONTAP, Cloud Volumes ONTAP, Amazon S3, Google Cloud Storage, E-Series, StorageGRID e clusters ONTAP locais. Ele fornece acesso ao conjunto completo de serviços de dados da NetApp, incluindo NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Ransomware Resilience, NetApp Copy and Sync e NetApp Data Classification. O NetApp Console também oferece recursos de contrato de suporte, como Digital Advisor, Lifecycle Planning e painéis de Sustainability.
+O NetApp Console oferece suporte à mais ampla gama de sistemas de storage, incluindo o Amazon FSx for ONTAP, o Cloud Volumes ONTAP, o Amazon S3, o Google Cloud Storage, os clusters ONTAP no local, a E-Series e o StorageGRID. Ele também fornece o NetApp Backup and Recovery, o NetApp Disaster Recovery, o NetApp Ransomware Resilience, o NetApp Copy and Sync, o NetApp Data Classification e recursos de contrato de suporte, como o Digital Advisor, o Lifecycle Planning e os Sustainability dashboards.
 
-O NetApp Console é mais adequado para organizações que gerenciam ambientes de nuvem híbrida e desejam o máximo de recursos, menos trabalho para manter tudo funcionando e licenciamento flexível.
-
-https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["Saiba mais sobre o NetApp Console^."]
+https://docs.netapp.com/us-en/console-setup-admin/concept-overview.html["Saiba mais sobre o NetApp Console"^].
 
 
 
 [[netapp-console-local-deployment]]
 == NetApp Console implantação local
 
-A implantação local do NetApp Console permite que você execute o plano de controle do NetApp Console inteiramente dentro da sua própria infraestrutura local, sem que nenhum tráfego de gerenciamento saia do seu ambiente. Você implanta o Console como uma máquina virtual usando uma imagem de appliance virtual e o gerencia como qualquer outra máquina virtual em seu ambiente vCenter. Não são necessários agentes do Console. A máquina virtual se comunica diretamente com seus clusters ONTAP.
+A implantação local do Console permite que você execute o plano de controle do NetApp Console inteiramente na sua própria infraestrutura local. O tráfego de gerenciamento permanece no seu ambiente, exceto pelos recursos que precisam de acesso de saída à internet: mensagens do AutoSupport para a NetApp, backups do NetApp Backup and Recovery para o Amazon S3 ou o Azure Blob Storage e solicitações para o endpoint de modelo de linguagem grande que você configura. Você implanta a máquina virtual (VM) de implantação local do Console a partir de uma imagem de dispositivo virtual e a gerencia como qualquer outra VM no seu ambiente vCenter. Você não precisa de agentes do Console. A VM de implantação local do Console se comunica diretamente com os sistemas ONTAP, StorageGRID e E-Series que você gerencia.
 
-Embora o NetApp Console no modo privado também ofereça suporte a implantações isoladas da internet e locais, a implantação local do Console foi projetada especificamente para o gerenciamento de frotas ONTAP em escala empresarial. Ela adiciona recursos que não estão disponíveis em nenhum modo de implantação do NetApp Console:
+A implantação local do console adiciona esses recursos, que não estão disponíveis em nenhum modo de implantação do NetApp Console, incluindo o modo privado:
 
 Políticas de classe de armazenamento:: Defina os padrões de armazenamento uma única vez como modelos reutilizáveis que agrupam requisitos de desempenho, capacidade e hierarquização. Todo o provisionamento utiliza classes aprovadas, e a implantação local do Console monitora continuamente as cargas de trabalho para garantir a conformidade e identificar desvios.
 Gerenciamento de frotas:: Organize os clusters em pastas e frotas que reflitam a estrutura da sua empresa, depois delegue a administração no âmbito da organização, da pasta ou da frota.
 Analisador de carga de trabalho:: Correlacione latência, taxa de transferência, operações de entrada/saída por segundo e alterações de configuração ao longo do tempo para encontrar problemas de desempenho antes que eles afetem as cargas de trabalho.
 Integração de modelos de linguagem em larga escala:: Conecte-se ao seu próprio modelo de linguagem abrangente para provisionar storage usando linguagem natural, investigar alertas e obter respostas contextuais sobre seu ambiente de storage.
-Remediação guiada e automatizada:: Quando uma carga de trabalho se desvia de sua classe de armazenamento ou um alerta é acionado, a implantação local do Console fornece recomendações de correção. Use etapas guiadas ou a correção automatizada com um clique para restaurar a conformidade sem etapas manuais.
+Remediação guiada e automatizada:: Restaure a conformidade com as recomendações do Fix-It quando uma carga de trabalho se desviar de sua classe de armazenamento ou quando um alerta for acionado. Use etapas guiadas ou correção automatizada com um clique.
 Envio de alertas por e-mail e webhook:: Configure canais de notificação por e-mail e webhook para que os alertas cheguem às equipes certas quando as condições de storage mudarem. Os webhooks se integram às suas ferramentas de monitoramento e gerenciamento de incidentes existentes.
 
 
-A implantação local do console oferece suporte a clusters ONTAP locais e ao NetApp Backup and Recovery. Ela se integra ao Active Directory para autenticação federada e oferece suporte à autenticação multifator para usuários locais.
+A implantação local do console oferece suporte a clusters ONTAP no local, aos sistemas StorageGRID e E-Series, ao NetApp Backup and Recovery e a link:https://docs.netapp.com/us-en/console-local/task-disaster-rec-setup.html["NetApp Disaster Recovery"^]. Ela se integra ao Active Directory e oferece suporte à autenticação multifator para usuários locais.
 
-A implantação local do Console é mais adequada para organizações com grandes ambientes ONTAP locais que exigem provisionamento voltado a políticas, verificações automatizadas de conformidade e total soberania de dados.
-
-link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Saiba mais sobre a implantação local do NetApp Console."^]
+link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.html["Saiba mais sobre a implantação local do NetApp Console"^].
 
 
 
@@ -71,19 +70,19 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Recurso | NetApp Console | NetApp Console implantação local 
 
 
-| Clusters ONTAP locais | Sim (requer o agente do Console) | Sim (comunicação direta da máquina virtual Console) 
+| Clusters ONTAP locais | Sim (requer o agente do Console) | Sim (comunicação direta da VM de implantação local do Console) 
 
 
 | Sistemas de storage de nuvem (Amazon FSx para ONTAP, Cloud Volumes ONTAP, Amazon S3 e outros) | Sim | Não 
 
 
-| E-Series e StorageGRID | Sim | Não 
+| E-Series e StorageGRID | Sim | Sim 
 
 
 | NetApp Backup and Recovery | Sim | Sim 
 
 
-| NetApp Disaster Recovery | Sim | Não 
+| NetApp Disaster Recovery | Sim | Sim 
 
 
 | NetApp Ransomware Resilience | Sim | Não 
@@ -111,6 +110,12 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 
 
 | Integração de modelo de linguagem de grande escala para operações assistidas por IA | Não | Sim 
+
+
+| Atualizações do ONTAP | Sim | Sim 
+
+
+| O ONTAP MetroCluster | Não | Sim 
 |===
 
 
@@ -122,7 +127,7 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Recurso | NetApp Console | NetApp Console implantação local 
 
 
-| Modelo de implantação | Software como serviço, hospedado por NetApp (diferentes modos de implantação disponíveis) | Máquina virtual autogerenciada em sua própria infraestrutura 
+| Modelo de implantação | Software como serviço, hospedado pela NetApp. No modo restrito e no modo privado, você o instala em seu próprio ambiente. | Máquina virtual autohospedada em sua própria infraestrutura 
 
 
 | Agente do Console necessário | Sim | Não 
@@ -131,10 +136,10 @@ link:https://docs.netapp.com/us-en/console-local/concept-netapp-console-local.ht
 | Atualizações de software | Automático, gerenciado por NetApp | Manual 
 
 
-| Acesso à interface do usuário | NetApp Console aplicativo (acesso pela internet ou máquina virtual) | Máquina virtual do Console (local, sem necessidade de internet) 
+| Acesso à interface do usuário | Aplicativo do NetApp Console (acesso via internet ou máquina virtual) | VM de implantação local do console 
 
 
-| Soberania de dados | O tráfego de gerenciamento vai para a plataforma NetApp Console | Nenhum tráfego de dados ou de gerenciamento sai do seu ambiente 
+| Soberania de dados | O tráfego de gerenciamento vai para a plataforma NetApp Console | O tráfego de gerenciamento permanece no seu ambiente, exceto por mensagens do AutoSupport, backups do Backup and Recovery para o Amazon S3 ou o Azure Blob Storage e solicitações para o endpoint do modelo de linguagem de grande porte que você configurar 
 
 
 | Integração com o Active Directory | Não | Sim 
