@@ -129,7 +129,7 @@ Observe o seguinte:
 
 * Traga sua própria bebida
 +
-Para o Cloud Volumes ONTAP, tanto o licenciamento baseado em capacidade quanto o licenciamento baseado em nó são suportados com BYOL.
+Para o Cloud Volumes ONTAP, apenas o licenciamento baseado em capacidade é compatível com BYOL.
 
 
 | Não 

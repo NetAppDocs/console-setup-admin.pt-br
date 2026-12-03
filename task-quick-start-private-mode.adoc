@@ -94,7 +94,7 @@ Licenses and subscriptions gerenciamento de licenças e assinaturas
 * Apenas BYOL é suportado com o modo privado.
 
 
-https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-manage-node-licenses.html#add-unassigned-licenses["Saiba como adicionar licenças"^]
+https://docs.netapp.com/us-en/storage-management-cloud-volumes-ontap/task-manage-capacity-licenses.html#how-licenses-are-added-to-netapp-console["Saiba como adicionar licenças"^]
 | Não 
 
 
