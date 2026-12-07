@@ -6635,8 +6635,6 @@
   <block id="97f24ed31777b3bd8d26d07190c01fc3" category="section-title">Etapa 3: analise os requisitos do host do agente do Console</block>
   <block id="401fbe89b6129733dcd495b05f8a1a32" category="paragraph">Se você estiver instalando manualmente em seu próprio host Linux, certifique-se de que o host atenda aos requisitos de sistema operacional, RAM e portas.</block>
   <block id="e9234a7a200b032764de1cd108d0a5d2" category="section-title">Etapa 4: prepare o Podman ou o Docker Engine para instalação manual</block>
-  <block id="d0efedf041f27035e90adb1c517cf0a5" category="inline-link-macro">tópico de instalação manual</block>
-  <block id="94c21f3355f3f22bc150386d9456ba1d" category="paragraph">Para instalações manuais, instale e configure o Podman ou o Docker Engine seguindo as instruções no <block ref="814641b3d308e1c9e145ab80d889d6a3" category="inline-link-macro-rx"></block>.</block>
   <block id="7d3013b86b31f6abc8d8edfaef3cdf74" category="section-title">Etapa 5: prepare o acesso à rede para o modo restrito</block>
   <block id="d0735e693bbf835956a33a616cf9437d" category="list-text">No modo restrito, você acessa a interface local do Console em um navegador conectado à máquina virtual do agente do Console. Quando você conclui determinadas ações no Console, seu navegador deve conseguir acessar os endpoints listados abaixo.</block>
   <block id="b455674e4a1b636fed9c3b9e02dddb12" category="cell">\https://services.cloud.netapp.com</block>
@@ -6800,4 +6798,8 @@
   <block id="35002e1151d3e594f5c4f20b6a015e90" category="cell">O tráfego de gerenciamento permanece no seu ambiente, exceto por mensagens do AutoSupport, backups do Backup and Recovery para o Amazon S3 ou o Azure Blob Storage e solicitações para o endpoint do modelo de linguagem de grande porte que você configurar</block>
   <block id="bbb18ca21baab0f669c95eaeb534b782" category="paragraph">Para o Cloud Volumes ONTAP, apenas o licenciamento baseado em capacidade é compatível com BYOL.</block>
   <block id="dc95dbabe56c5787e70ac3ecfa6fafe5" category="paragraph"><block ref="dc95dbabe56c5787e70ac3ecfa6fafe5" category="inline-link-rx"></block></block>
+  <block id="5db8c73abdb48d27c862a00a035b7535" category="paragraph">Instale e configure o Podman ou o Docker Engine em seu host Linux antes de instalar o agente do Console.</block>
+  <block id="08f35e050453e840086dfd7e393f18a9" category="inline-link-macro">Aprenda como preparar o Podman ou o Docker Engine</block>
+  <block id="129cd6894a40db3d3bc1a393a88b4226" category="paragraph"><block ref="610d10c6b531ba356f6749dc5bc9836d" category="inline-link-macro-rx"></block>.</block>
+  <block id="0fb8093e702225dcd718b7941abb667f" category="paragraph">Para instalações manuais, instale o Podman ou o Docker Engine em seu host Linux antes de instalar o agente do Console.</block>
 </blocks>
