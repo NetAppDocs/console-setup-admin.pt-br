@@ -16,8 +16,8 @@ summary: 'Compare o NetApp Console (SaaS) com a implantação local do NetApp Co
 [role="lead"]
 Compare o NetApp Console e a implantação local do NetApp Console para decidir qual deles se adapta melhor ao seu ambiente, sistemas de storage e serviços de dados. O NetApp Console usa agentes do Console que você implanta em seu ambiente. A implantação local do Console é uma máquina virtual (VM) sem agente que gerencia sistemas ONTAP, StorageGRID e E-Series no local com gerenciamento de storage voltado a políticas.
 
-
-NOTE: Escolha o NetApp Console se você gerencia ambientes de nuvem e storage no local e deseja que a NetApp cuide da infraestrutura da plataforma. Escolha a implantação local do NetApp Console se você gerencia um grande ambiente de storage no local e precisa de gerenciamento de storage voltado a políticas e de tráfego de gerenciamento que permanece em sua própria infraestrutura.
+[role="lead"]
+Escolha o NetApp Console se você gerencia ambientes de nuvem e storage no local e deseja que a NetApp cuide da infraestrutura da plataforma. Escolha a implantação local do NetApp Console se você gerencia um grande ambiente de storage no local e precisa de gerenciamento de storage voltado a políticas e de tráfego de gerenciamento que permanece em sua própria infraestrutura.
 
 
 

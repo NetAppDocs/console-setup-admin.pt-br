@@ -229,11 +229,9 @@ sidebar:
           - title: Funções de backup e recuperação
             url: "/reference-iam-backup-rec-roles.html"
           - title: Funções do Cloud Volumes ONTAP
-            entries:
-            - title: Funções do Cloud Volumes ONTAP
-              url: "/reference-iam-cvo-roles.html"
-            - title: Configure o acesso baseado em funções para Cloud Volumes ONTAP
-              url: "/task-cvo-rbac-setup.html"
+            url: "/reference-iam-cvo-roles.html"
+          - title: Configure o acesso baseado em funções para Cloud Volumes ONTAP
+            url: "/task-cvo-rbac-setup.html"
           - title: Funções de classificação de dados
             url: "/reference-iam-data-classification.html"
           - title: Funções de recuperação de desastres
